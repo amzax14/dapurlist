@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176B45">
+<meta name="description" content="Senarai barang dapur saya">
+<link rel="manifest" href="./manifest.json">
+<title>DapurList</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #F4F7F5;
+  color: #1E293B;
+  min-height: 100vh;
+}
+
+.header {
+  background: #176B45;
+  color: white;
+  padding: 28px 20px 30px;
+  border-radius: 0 0 22px 22px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+.header p {
+  font-size: 13px;
+  color: #D5F5E3;
+}
+
+.basket {
+  font-size: 34px;
+}
+
+.container {
+  padding: 18px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.progress-card {
+  background: white;
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: -5px;
+  box-shadow: 0 3px 12px #0000000A;
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.progress-badge {
+  background: #DCFCE7;
+  color: #176B45;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.progress-track {
+  height: 9px;
+  background: #E5E7EB;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #16A34A;
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.progress-info {
+  font-size: 12px;
+  color: #64748B;
+  margin-top: 10px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 2px 14px;
+}
+
+.section-title h2 {
+  font-size: 17px;
+}
+
+.total {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.list-card {
+  background: white;
+  border-radius: 16px;
+  padding: 5px 16px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item input {
+  width: 20px;
+  height: 20px;
+  accent-color: #16A34A;
+  flex-shrink: 0;
+}
+
+.item-name {
+  flex: 1;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.item.done .item-name {
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+
+.item-status {
+  font-size: 10px;
+  color: #94A3B8;
+  white-space: nowrap;
+}
+
+.item.done .item-status {
+  color: #16A34A;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 18px;
+  padding: 4px;
+}
+
+.add-card {
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  margin-top: 16px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.add-card label {
+  font-size: 13px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+}
+
+.add-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #DCE5DF;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.add-row input:focus {
+  border-color: #176B45;
+}
+
+.add-btn {
+  background: #176B45;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0 17px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.clear-btn {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  color: #64748B;
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+.empty {
+  text-align: center;
+  color: #94A3B8;
+  font-size: 13px;
+  padding: 25px 5px;
+}
+
+.footer {
+  text-align: center;
+  color: #94A3B8;
+  font-size: 11px;
+  padding: 25px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div>
+      <h1>DapurList</h1>
+      <p>Senarai barang dapur saya</p>
+    </div>
+    <div class="basket">🛒</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="progress-card">
+    <div class="progress-top">
+      <span>Shopping Progress</span>
+      <span class="progress-badge" id="progressBadge">0 / 0</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p class="progress-info" id="progressInfo">
+      Belum ada barang dalam senarai
+    </p>
+  </section>
+
+  <div class="section-title">
+    <h2>Senarai barang</h2>
+    <span class="total" id="totalItems">0 barang</span>
+  </div>
+
+  <section class="list-card" id="shoppingList">
+    <div class="empty">Senarai masih kosong.</div>
+  </section>
+
+  <section class="add-card">
+    <label>Tambah barang baharu</label>
+
+    <div class="add-row">
+      <input type="text" id="itemInput"
+        placeholder="Contoh: Beras 5kg" maxlength="60">
+
+      <button class="add-btn" id="addBtn">
+        + Tambah
+      </button>
+    </div>
+  </section>
+
+  <button class="clear-btn" id="clearBtn">
+    Padam semua barang yang sudah dibeli
+  </button>
+
+  <div class="footer">
+    DapurList • Senarai belian lebih mudah
+  </div>
+
+</main>
+
+<script>
+const defaultItems = [
+  { name: "Beras 5kg", done: true },
+  { name: "Minyak masak", done: true },
+  { name: "Telur 30 biji", done: false },
+  { name: "Ayam 1 ekor", done: false },
+  { name: "Bawang merah", done: false },
+  { name: "Susu", done: false }
+];
+
+let items;
+
+try {
+  const saved = localStorage.getItem("dapurlist_items");
+  items = saved ? JSON.parse(saved) : defaultItems;
+
+  if (!Array.isArray(items)) {
+    items = defaultItems;
+  }
+} catch (error) {
+  items = defaultItems;
+}
+
+const list = document.getElementById("shoppingList");
+const input = document.getElementById("itemInput");
+
+function saveData() {
+  try {
+    localStorage.setItem(
+      "dapurlist_items",
+      JSON.stringify(items)
+    );
+  } catch (error) {
+    alert("Tidak berjaya menyimpan data.");
+  }
+}
+
+function render() {
+  list.innerHTML = "";
+
+  const total = items.length;
+  const bought = items.filter(item => item.done).length;
+  const remaining = total - bought;
+
+  document.getElementById("totalItems").textContent =
+    total + " barang";
+
+  document.getElementById("progressBadge").textContent =
+    bought + " / " + total;
+
+  document.getElementById("progressInfo").textContent =
+    total === 0
+      ? "Belum ada barang dalam senarai"
+      : remaining === 0
+        ? "Semua barang sudah dibeli!"
+        : remaining + " barang belum dibeli";
+
+  document.getElementById("progressFill").style.width =
+    total === 0 ? "0%" : (bought / total * 100) + "%";
+
+  if (total === 0) {
+    list.innerHTML =
+      '<div class="empty">Senarai masih kosong.</div>';
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "item" + (item.done ? " done" : "");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = item.done;
+
+    checkbox.addEventListener("change", () => {
+      items[index].done = checkbox.checked;
+      saveData();
+      render();
+    });
+
+    const name = document.createElement("span");
+    name.className = "item-name";
+    name.textContent = item.name;
+
+    const status = document.createElement("span");
+    status.className = "item-status";
+    status.textContent = item.done ? "Dibeli" : "Belum";
+
+    const del = document.createElement("button");
+    del.className = "delete-btn";
+    del.textContent = "×";
+    del.setAttribute("aria-label", "Padam " + item.name);
+
+    del.addEventListener("click", () => {
+      items.splice(index, 1);
+      saveData();
+      render();
+    });
+
+    row.append(checkbox, name, status, del);
+    list.appendChild(row);
+  });
+}
+
+function addItem() {
+  const name = input.value.trim();
+
+  if (!name) {
+    input.focus();
+    return;
+  }
+
+  items.push({
+    name: name,
+    done: false
+  });
+
+  input.value = "";
+  saveData();
+  render();
+  input.focus();
+}
+
+document.getElementById("addBtn")
+  .addEventListener("click", addItem);
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    addItem();
+  }
+});
+
+document.getElementById("clearBtn")
+  .addEventListener("click", () => {
+    if (!items.some(item => item.done)) return;
+
+    if (confirm("Padam semua barang yang sudah dibeli?")) {
+      items = items.filter(item => !item.done);
+      saveData();
+      render();
+    }
+  });
+
+render();
+
+// Register offline service worker
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => {
+        console.log("DapurList service worker registered");
+      })
+      .catch(error => {
+        console.error("Service worker error:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>

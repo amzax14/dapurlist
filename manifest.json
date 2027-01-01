@@ -1,0 +1,13 @@
+
+{
+  "id": "./",
+  "name": "DapurList - Grocery Checklist",
+  "short_name": "DapurList",
+  "description": "Senarai barang dapur saya",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7F5",
+  "theme_color": "#176B45"
+}
